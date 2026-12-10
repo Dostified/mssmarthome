@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — MS Smart Home</title>
+  <meta name="description" content="Official Google Play Store Privacy Policy for MS Smart Home (com.mukeshsaw.mssmarthome) developed by Mukesh Saw (Dostified)." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-card">
+      <a href="index.html" class="brand-link" title="MS Smart Home — Return to Homepage">
+        <img src="assets/icon.png" alt="MS Smart Home App Icon" class="brand-icon" />
+        <span>
+          <span class="brand-title">MS Smart Home</span>
+          <span class="brand-sub">Privacy Policy &amp; Google Play Data Disclosure</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="nav-pill">Home</a>
+        <a href="index.html#features" class="nav-pill">Features</a>
+        <a href="index.html#other-apps" class="nav-pill">Our Other Apps</a>
+        <a href="privacy-policy.html" class="nav-pill active">Privacy Policy</a>
+        <a href="index.html#contact" class="nav-pill">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="badge"><span class="dot"></span> Google Play Store Compliant &bull; Last Updated: December 10, 2026</div>
+      <h1 class="hero-title" style="font-size: 1.9rem;">Privacy Policy for MS Smart Home</h1>
+      <p class="hero-desc" style="margin-bottom: 18px;">
+        This Privacy Policy explains how <strong>MS Smart Home</strong> (Android package ID: <code>com.mukeshsaw.mssmarthome</code>), developed and published by <strong>Mukesh Saw (Dostified)</strong>, handles information, device permissions, locally stored credentials, and third-party smart home integrations. By using MS Smart Home, you agree to the practices described below.
+      </p>
+
+      <div class="policy-block">
+        <h2>1. Core Privacy Principle — Local-First Architecture</h2>
+        <p>
+          MS Smart Home is built as a local smart home controller client on your Android device. <strong>The developer does not operate proprietary analytics, behavioral tracking, advertising, or central cloud servers that harvest your personal information or smart home usage logs.</strong>
+        </p>
+        <p>
+          When you link third-party platforms or local devices (such as Matter, Smart Life / Tuya, Evolviot, Home Assistant, Atomberg, or local RTSP IP cameras), network requests are made directly between your Android device and the specific smart home platform, local server, or LAN hardware you configure.
+        </p>
+      </div>
+
+      <div class="policy-block">
+        <h2>2. Information Stored Locally on Your Device</h2>
+        <p>To keep your smart home fast and functional across app launches, MS Smart Home stores the following configuration data locally on your device only:</p>
+        <ul>
+          <li><strong>Account Tokens &amp; Credentials:</strong> Smart Life / Tuya OAuth tokens and endpoint credentials are stored using Android <code>EncryptedSharedPreferences</code> backed by Android Keystore. Evolviot API keys, Atomberg API keys/refresh tokens, Home Assistant server URLs/tokens, and optional user-entered RTSP camera URLs are stored privately in app-restricted storage (<code>MODE_PRIVATE</code>).</li>
+          <li><strong>Device &amp; Dashboard Preferences:</strong> Homes, rooms, device groups, custom device/switch names, switch designs (#1–#10), Light/Dark theme selection, sound/vibration toggles, and cached device states for instant cold-start rendering.</li>
+          <li><strong>Paired Matter Node Metadata:</strong> Commissioned Matter node IDs, device types, friendly names, and latest known local states required to send Matter cluster commands.</li>
+        </ul>
+      </div>
+
+      <div class="policy-block">
+        <h2>3. Android Permissions &amp; Why Each Is Requested</h2>
+        <p>MS Smart Home requests only the permissions strictly necessary for smart device discovery, pairing, camera streaming, and device control:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Permission</th>
+                <th>Purpose &amp; Usage in App</th>
+                <th>Shared with Developer?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>INTERNET</code></td>
+                <td>Communicate directly with your linked cloud accounts (Tuya / Smart Life, Evolviot, Atomberg Cloud), self-hosted Home Assistant instances, and local RTSP/HLS camera feeds.</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><code>CAMERA</code></td>
+                <td>Used strictly when you open the Matter QR scanner (<code>CameraX</code> / <code>ZXing</code>) to scan a Matter onboarding QR code. Camera images are processed on-device in real time and are never recorded, saved, or uploaded.</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><code>BLUETOOTH</code>, <code>BLUETOOTH_ADMIN</code>, <code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>, <code>BLUETOOTH_ADVERTISE</code></td>
+                <td>Required by Android and the Google Play Services Matter / Home Commissioning SDK to discover and commission nearby Matter accessories over BLE.</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><code>ACCESS_FINE_LOCATION</code> &amp; <code>NEARBY_WIFI_DEVICES</code></td>
+                <td>Required by Android OS for Wi-Fi network scanning, BLE/Matter commissioning, and local LAN device discovery (e.g., local Atomberg UDP and ONVIF/RTSP discovery). MS Smart Home never tracks, stores, or sells your GPS coordinates or physical location history.</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><code>ACCESS_WIFI_STATE</code> &amp; <code>CHANGE_WIFI_MULTICAST_STATE</code></td>
+                <td>Detects Wi-Fi connectivity and enables local multicast/broadcast packets (ONVIF WS-Discovery on UDP 3702, Atomberg LAN UDP discovery, and mDNS/Matter discovery).</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_CONNECTED_DEVICE</code></td>
+                <td>Supports reliable Matter commissioning callbacks, countdown device timers, and active connected-device operations.</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><code>VIBRATE</code></td>
+                <td>Provides optional haptic tactile feedback when toggling switches (can be toggled off anytime in Settings).</td>
+                <td>No</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="policy-block">
+        <h2>4. Camera Feeds, Microphone &amp; Media Streaming</h2>
+        <p>
+          Live camera feeds (via Smart Life cloud streams, Home Assistant camera proxies, or local RTSP URLs using AndroidX Media3 ExoPlayer) stream strictly for your live on-screen viewing and PTZ camera control. MS Smart Home does <strong>not</strong> upload, mirror, record, or transmit your camera video feeds to any developer server.
+        </p>
+      </div>
+
+      <div class="policy-block">
+        <h2>5. Third-Party Services &amp; SDKs</h2>
+        <p>Depending on which smart home devices you choose to link, your device connects directly to those third-party providers or local hardware:</p>
+        <ul>
+          <li><strong>Google Play Services Home SDK (Matter):</strong> Used for native Android Matter commissioning and device fabric management, subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
+          <li><strong>Tuya / Smart Life Open Cloud &amp; MQTT:</strong> If you log into Smart Life, commands and device statuses travel directly between your phone and Tuya's official cloud APIs / MQTT endpoints according to Tuya / Smart Life's privacy terms.</li>
+          <li><strong>Home Assistant / Evolviot / Atomberg / Local RTSP Cameras:</strong> Any URLs, API tokens, or LAN endpoints you connect communicate directly with those services under their respective privacy policies or your own local network.</li>
+        </ul>
+      </div>
+
+      <div class="policy-block">
+        <h2>6. Google Play Data Safety Summary</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Data Collected by Developer</td>
+                <td>None</td>
+                <td>No personal info, analytics, crash telemetry, or ad identifiers are collected by any developer backend.</td>
+              </tr>
+              <tr>
+                <td>Data Shared with Third Parties</td>
+                <td>User-Initiated Only</td>
+                <td>Only device commands/auth requests you trigger are sent to the third-party smart home provider you explicitly linked.</td>
+              </tr>
+              <tr>
+                <td>Data Encryption</td>
+                <td>Yes</td>
+                <td>All cloud communications use HTTPS/TLS/WSS where supported by the service; local Smart Life credentials use Android <code>EncryptedSharedPreferences</code>.</td>
+              </tr>
+              <tr>
+                <td>Data Deletion</td>
+                <td>Full User Control</td>
+                <td>Users can remove any linked service, log out, clear app data, or uninstall the app at any time to permanently erase all stored data.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="policy-block">
+        <h2>7. Data Retention &amp; Account / Data Deletion</h2>
+        <p>
+          All configuration data, cached device states, homes, rooms, and API credentials remain solely on your device until you choose to delete them. To permanently delete all app data:
+        </p>
+        <ul>
+          <li>Open <strong>Settings &rarr; Connected Services</strong> inside MS Smart Home and delete any linked account/service; and/or</li>
+          <li>Go to Android <strong>Settings &rarr; Apps &rarr; MS Smart Home &rarr; Storage &rarr; Clear Storage</strong>, or uninstall the application.</li>
+        </ul>
+        <p>
+          If you also wish to delete your underlying account on Smart Life, Evolviot, Atomberg, or Home Assistant, please use those respective platforms' account management settings or contact <a href="mailto:contact.dostified@gmail.com">contact.dostified@gmail.com</a> for assistance with deletion steps.
+        </p>
+      </div>
+
+      <div class="policy-block">
+        <h2>8. Children's Privacy</h2>
+        <p>
+          MS Smart Home is a general-utility smart home controller and is not intended for or directed toward children under the age of 13. We do not knowingly collect personal information from children.
+        </p>
+      </div>
+
+      <div class="policy-block">
+        <h2>9. Changes to This Privacy Policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time as new smart home integrations or Android platform requirements are introduced. Any updates will be published on this page with an updated "Last Updated" date.
+        </p>
+      </div>
+
+      <div class="policy-block">
+        <h2>10. Contact Us</h2>
+        <p>If you have any questions, privacy concerns, or Google Play Store review inquiries regarding <strong>MS Smart Home</strong>, please contact the developer:</p>
+        <ul>
+          <li><strong>Developer Name:</strong> Mukesh Saw (Dostified)</li>
+          <li><strong>Contact Email:</strong> <a href="mailto:contact.dostified@gmail.com">contact.dostified@gmail.com</a></li>
+          <li><strong>Instagram:</strong> <a href="https://www.instagram.com/Dostified" target="_blank" rel="noopener noreferrer">@Dostified (https://www.instagram.com/Dostified)</a></li>
+          <li><strong>Website Homepage:</strong> <a href="index.html">MS Smart Home Website</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Footer Mount (Developed by Mukesh bar + Social Handles Modal) -->
+    <div id="dev-footer-mount"></div>
+  </main>
+
+  <script src="footer.js"></script>
+</body>
+</html>

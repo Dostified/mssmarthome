@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MS Smart Home — Unified Smart Home Control App</title>
+  <meta name="description" content="MS Smart Home unifies Matter, Tuya / Smart Life, Evolviot, Home Assistant, Atomberg Smart Fans, and Local RTSP IP Cameras in one fast Material 3 app." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-card">
+      <a href="index.html" class="brand-link" title="MS Smart Home — Go to Homepage">
+        <img src="assets/icon.png" alt="MS Smart Home App Icon" class="brand-icon" />
+        <span>
+          <span class="brand-title">MS Smart Home</span>
+          <span class="brand-sub">Unified Home Automation &amp; IoT Controller</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html#features" class="nav-pill active">Features</a>
+        <a href="index.html#integrations" class="nav-pill">Integrations</a>
+        <a href="index.html#other-apps" class="nav-pill">Our Other Apps</a>
+        <a href="privacy-policy.html" class="nav-pill">Privacy Policy</a>
+        <a href="index.html#contact" class="nav-pill">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="card hero-card">
+      <a href="index.html" title="MS Smart Home Homepage">
+        <img src="assets/icon.png" alt="MS Smart Home Logo" class="hero-icon" />
+      </a>
+      <div>
+        <div class="badge"><span class="dot"></span> Material 3 Design &bull; Android Smart Home Hub</div>
+        <h1 class="hero-title">Control Every Smart Device in One Place</h1>
+        <p class="hero-desc">
+          <strong>MS Smart Home</strong> brings Matter devices, Tuya / Smart Life, Evolviot boards, Home Assistant, Atomberg smart fans, smart energy meters, and local RTSP IP cameras together inside one ultra-responsive Material 3 interface — with zero developer-hosted tracking servers and full local-first control.
+        </p>
+        <div class="cta-row">
+          <a href="#features" class="btn btn-primary">Explore All Features</a>
+          <a href="privacy-policy.html" class="btn btn-outline">Read Play Store Privacy Policy</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Integrations -->
+    <section id="integrations" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Multi-Ecosystem Smart Integrations</h2>
+        <p class="section-sub">Connect multiple smart home ecosystems side by side in unified Home and Room dashboards.</p>
+      </div>
+      <div class="grid-3">
+        <article class="feature-card">
+          <span class="feature-tag">Matter Standard</span>
+          <h3>Native Matter Commissioning</h3>
+          <ul>
+            <li>Built-in Google Play Services Home Commissioning API + ChipClient local fabric controller.</li>
+            <li>Onboard Matter bulbs, switches, plugs, fans, and ACs using the built-in CameraX + ZXing QR scanner or manual setup code.</li>
+            <li>Instant local Matter state synchronization and fast LAN control.</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-tag">Tuya / Smart Life</span>
+          <h3>Real-Time Cloud &amp; MQTT Control</h3>
+          <ul>
+            <li>Secure QR login using AES-encrypted local credential storage (<code>EncryptedSharedPreferences</code>).</li>
+            <li>Live MQTT push updates plus DP specification parsing for bulbs, switches, sockets, fans, ACs, energy meters, and cameras.</li>
+            <li>Zero-delay optimistic switching even immediately at app launch.</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-tag">Home Assistant</span>
+          <h3>Full Entity &amp; Registry Sync</h3>
+          <ul>
+            <li>Connects to your own Home Assistant server via long-lived access token over WebSocket (<code>state_changed</code>) and REST API.</li>
+            <li>Automatically groups device entities into lights, fans, climate/AC controls, covers, sensors, locks, and switches.</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-tag">Evolviot</span>
+          <h3>Modular Smart Switchboards</h3>
+          <ul>
+            <li>Sub-second WebSocket state synchronization with REST discovery fallback.</li>
+            <li>Manage multi-gang relay boards, dimmers, fans, and custom appliances with instant switching feedback.</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-tag">Atomberg Smart Fans</span>
+          <h3>Cloud + Local LAN UDP Telemetry</h3>
+          <ul>
+            <li>Interactive rotary speed dial (levels 1–6), power control, LED light toggle, and timer support.</li>
+            <li>Automatic local LAN UDP broadcast discovery for rapid offline-friendly status updates.</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-tag">Local RTSP &amp; Cloud Cams</span>
+          <h3>Live Video Feed &amp; PTZ Control</h3>
+          <ul>
+            <li>Built-in ONVIF WS-Discovery + Wi-Fi subnet scanner (port 554) to locate local IP cameras directly on your LAN.</li>
+            <li>Smooth Media3 ExoPlayer playback (RTSP &amp; HLS) with clean 4-way PTZ directional pad, auto-stop safety, and per-camera RTSP settings.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section id="features" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Everything Designed for Everyday Smart Living</h2>
+        <p class="section-sub">Clean Material 3 floating cards, intuitive controls, and zero clutter on the Home screen.</p>
+      </div>
+      <div class="grid-2">
+        <article class="feature-card">
+          <span class="feature-tag">Smart Lighting</span>
+          <h3>Unified RGB, White &amp; Scenes Card</h3>
+          <p>Every bulb — whether Matter, Tuya, Home Assistant, or Atomberg — renders in a single consistent card:</p>
+          <ul>
+            <li>Interactive RGB Hue Color Wheel, Warm-to-Cool White Temperature Wheel, and Scene/Effects Mode picker.</li>
+            <li>Dedicated instant brightness slider that captures touch cleanly without accidental page scrolling.</li>
+            <li>Switch seamlessly between <strong>Compact (2 per row)</strong> and <strong>Full Size</strong> cards, plus countdown auto-off timers.</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-tag">10 Switch Designs</span>
+          <h3>Customizable Interactive Switch Styles</h3>
+          <p>Personalize switches globally in Settings or per individual switchboard from 3-dot Menu &rarr; <strong>Switch Design</strong>:</p>
+          <ul>
+            <li><strong>#1 Modular 3D Rocker</strong> (default), Soft Pill Indicator, Tactile Square Pod, Legrand Edge Minimal, Sliding Cushion Toggle.</li>
+            <li>Split Dual-Tone Rocker, Halo Ring Power Pad, Elevated Touch Bar, Satin Pearl Bevel, and Compact Accent Stripe.</li>
+            <li>Optional click sound and tactile haptic vibration feedback.</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-tag">Clean UI Architecture</span>
+          <h3>Smart Meters, Settings Isolation &amp; Light/Dark UI</h3>
+          <ul>
+            <li><strong>Smart Energy Meters:</strong> Live Voltage, Current, Power, Energy, Temperature &amp; Humidity tiles paired with a clean centered power switch.</li>
+            <li><strong>Per-Device Settings Sheet:</strong> Configuration options (such as switch type, overcharge, relay power-on state, energy resets, and camera settings) stay organized inside each device's Settings icon.</li>
+            <li><strong>Themes:</strong> Material 3 Light Theme (floating crisp bordered cards), Dark Theme, or System Default.</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-tag">Organization &amp; Speed</span>
+          <h3>Homes, Rooms, Groups &amp; Instant Launch</h3>
+          <ul>
+            <li><strong>Multi-Home &amp; Rooms:</strong> Create Homes and Rooms, drag-and-drop arrange tiles, or tap any device's 3-dot menu &rarr; <strong>Move</strong> to assign it to a Home or Room (or create a room on the spot).</li>
+            <li><strong>Device Groups:</strong> Combine multiple lights, fans, or switches across accounts into one unified card.</li>
+            <li><strong>Offline-Ready Cold Start:</strong> Cached devices load immediately at launch and sync live states seamlessly in the background.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Our Other Apps (Matches MSLocalPlay Settings Section) -->
+    <section id="other-apps" class="section">
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">Our Other Apps on Google Play</h2>
+          <p class="section-sub">Explore more Android apps crafted by Mukesh Saw (Dostified).</p>
+        </div>
+        <div class="grid-2">
+          <a class="app-row" href="https://play.google.com/store/apps/details?id=com.mukeshsaw.mskids" target="_blank" rel="noopener noreferrer">
+            <img src="assets/mskids.png" alt="MS Kids Logo" />
+            <div>
+              <div class="app-row-name">MS Kids</div>
+              <div class="app-row-sub">Educational &amp; kids learning app on Google Play</div>
+            </div>
+          </a>
+          <a class="app-row" href="https://play.google.com/store/apps/details?id=com.mukeshsaw.msxerox" target="_blank" rel="noopener noreferrer">
+            <img src="assets/msxerox.jpg" alt="MS Xerox Logo" />
+            <div>
+              <div class="app-row-name">MS Xerox</div>
+              <div class="app-row-sub">Smart document scanning &amp; printing utilities</div>
+            </div>
+          </a>
+          <a class="app-row" href="https://play.google.com/store/apps/details?id=com.mukeshsaw.msstudentlibrary" target="_blank" rel="noopener noreferrer">
+            <img src="assets/msstudentlibrary.png" alt="MS Student Library Logo" />
+            <div>
+              <div class="app-row-name">MS Student Library</div>
+              <div class="app-row-sub">Library &amp; seat management companion</div>
+            </div>
+          </a>
+          <a class="app-row" href="https://play.google.com/store/apps/dev?id=6576592706788716278" target="_blank" rel="noopener noreferrer">
+            <div class="app-row-icon" style="display:flex;align-items:center;justify-content:center;background:#EFF6FF;border:1px solid #BFDBFE;color:#1D4ED8;font-weight:900;font-size:1.1rem;">&#9654;</div>
+            <div>
+              <div class="app-row-name">More Apps on Play Store</div>
+              <div class="app-row-sub">View all apps on Google Play Developer Page</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Support -->
+    <section id="contact" class="section">
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">Developer Contact &amp; Support</h2>
+          <p class="section-sub">Need help with device setup, Play Store inquiries, or privacy requests? Reach out directly:</p>
+        </div>
+        <div class="grid-3">
+          <div class="feature-card" style="box-shadow:none;">
+            <span class="feature-tag">Email Support</span>
+            <h3>Official Contact Email</h3>
+            <p><a href="mailto:contact.dostified@gmail.com"><strong>contact.dostified@gmail.com</strong></a></p>
+          </div>
+          <div class="feature-card" style="box-shadow:none;">
+            <span class="feature-tag">Instagram</span>
+            <h3>Official Instagram</h3>
+            <p><a href="https://www.instagram.com/Dostified" target="_blank" rel="noopener noreferrer"><strong>@Dostified (instagram.com/Dostified)</strong></a></p>
+          </div>
+          <div class="feature-card" style="box-shadow:none;">
+            <span class="feature-tag">Play Store Policy</span>
+            <h3>Privacy &amp; Data Safety</h3>
+            <p><a href="privacy-policy.html"><strong>View Full Privacy Policy</strong></a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Mount (Developed by Mukesh bar + Social Handles Modal) -->
+    <div id="dev-footer-mount"></div>
+  </main>
+
+  <script src="footer.js"></script>
+</body>
+</html>
